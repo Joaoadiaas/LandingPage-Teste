@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentePraVocê — Seu vendedor com IA no WhatsApp, 24/7</title>
+<meta name="description" content="O AgentePraVocê responde cada lead do seu WhatsApp em menos de 5 segundos, qualifica e fecha vendas no automático. Teste grátis por 7 dias.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23C4F53C"/><text x="16" y="23" font-size="20" font-family="Arial Black" font-weight="900" text-anchor="middle" fill="%23131410">A</text></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AGENTEPRAVOCÊ — direção: editorial-brutalista sobre papel
+   paper / ink / acid — tipografia como protagonista
+============================================================ */
+:root{
+  --paper:#F3EFE6;
+  --paper-2:#EBE6D9;
+  --ink:#141510;
+  --ink-soft:#3B3D33;
+  --acid:#C4F53C;
+  --acid-deep:#9FCE1B;
+  --wa:#25D366;
+  --wa-dark:#075E54;
+  --wa-bg:#EFE7DD;
+  --wa-out:#D9FDD3;
+  --border:2px solid var(--ink);
+  --shadow:8px 8px 0 var(--ink);
+  --shadow-sm:5px 5px 0 var(--ink);
+  --font-display:"Bricolage Grotesque",sans-serif;
+  --font-body:"Inter",sans-serif;
+  --font-mono:"IBM Plex Mono",monospace;
+  --nav-h:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* grain sutil por cima de tudo */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  pointer-events:none;
+  opacity:.055;
+  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="240" height="240" filter="url(%23n)"/></svg>');
+}
+::selection{background:var(--acid);color:var(--ink)}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+h1,h2,h3,.display{font-family:var(--font-display)}
+.mono{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:500}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+section{position:relative}
+
+/* etiqueta editorial de seção */
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-mono);font-size:.72rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.16em;
+  margin-bottom:22px;
+}
+.kicker::before{content:"";width:34px;height:10px;background:var(--acid);border:2px solid currentColor}
+.dark .kicker::before{border-color:var(--paper)}
+
+.h2{
+  font-size:clamp(2.1rem,5vw,3.9rem);
+  font-weight:800;line-height:1.0;letter-spacing:-.02em;
+  text-transform:uppercase;
+  max-width:15ch;
+}
+.h2 .hl{background:var(--acid);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---------- cursor customizado ---------- */
+#cursor{
+  position:fixed;top:0;left:0;z-index:9999;pointer-events:none;
+  width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;
+  transform:translate(-100px,-100px);
+  transition:width .25s,height .25s,background .25s,border-radius .25s;
+  mix-blend-mode:exclusion;border-color:#fff;
+  display:none;
+}
+#cursor.hot{width:60px;height:60px;background:#fff;border-radius:50%}
+@media (pointer:fine){ #cursor{display:block} }
+
+/* ---------- botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:800;font-size:1.02rem;
+  text-transform:uppercase;letter-spacing:.01em;
+  padding:16px 28px;border:var(--border);border-radius:0;
+  text-decoration:none;background:var(--acid);color:var(--ink);
+  box-shadow:var(--shadow-sm);
+  transition:box-shadow .18s ease,transform .18s ease,background .18s ease;
+  will-change:transform;
+  position:relative;
+}
+.btn:hover{box-shadow:2px 2px 0 var(--ink)}
+.btn:active{box-shadow:0 0 0 var(--ink);transform:translate(4px,4px)}
+.btn .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .arr{transform:translateX(6px)}
+.btn.btn-ink{background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--acid)}
+.btn.btn-ink:hover{box-shadow:2px 2px 0 var(--acid)}
+.btn.btn-paper{background:var(--paper);color:var(--ink)}
+
+/* links com sublinhado que corre */
+.navlink{
+  position:relative;text-decoration:none;font-weight:600;font-size:.92rem;
+  padding:4px 0;
+}
+.navlink::after{
+  content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;
+  background:var(--acid);transform:scaleX(0);transform-origin:right;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.navlink:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+
+/* ============================ NAV ============================ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--nav-h);
+  background:rgba(243,239,230,.88);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:0 4px 0 rgba(20,21,16,.08)}
+.nav-in{
+  max-width:1200px;margin:0 auto;height:100%;
+  padding:0 clamp(20px,4vw,48px);
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  font-family:var(--font-display);font-weight:800;font-size:1.18rem;letter-spacing:-.01em;
+}
+.logo-mark{
+  width:34px;height:34px;background:var(--acid);border:var(--border);
+  display:grid;place-items:center;font-size:1.05rem;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.logo em{font-style:normal;background:var(--ink);color:var(--acid);padding:0 4px;margin-left:1px}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-cta{padding:11px 20px;font-size:.85rem}
+@media (max-width:760px){ .nav-links{display:none} }
+
+/* ============================ HERO ============================ */
+.hero{
+  padding:calc(var(--nav-h) + clamp(40px,7vh,84px)) 0 clamp(56px,8vh,96px);
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:clamp(32px,5vw,72px);align-items:center;
+}
+.hero h1{
+  font-size:clamp(2.7rem,6.4vw,5.6rem);
+  font-weight:800;line-height:.98;letter-spacing:-.025em;
+  text-transform:uppercase;
+  margin:18px 0 26px;
+}
+.hero h1 .hl{
+  background:var(--acid);padding:0 .1em;display:inline-block;
+  transform:rotate(-1.2deg);
+}
+.hero .sub{
+  font-size:clamp(1.02rem,1.5vw,1.22rem);color:var(--ink-soft);
+  max-width:52ch;margin-bottom:34px;
+}
+.hero .sub b{color:var(--ink)}
+.cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:40px}
+.microcopy{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);max-width:22ch;line-height:1.7}
+.hero-stats{display:flex;gap:0;border:var(--border);width:fit-content;background:var(--paper)}
+.hero-stat{padding:14px 22px;border-right:var(--border)}
+.hero-stat:last-child{border-right:none}
+.hero-stat .n{font-family:var(--font-display);font-weight:800;font-size:1.5rem;line-height:1}
+.hero-stat .l{font-family:var(--font-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-top:4px}
+
+/* ---- mockup do telefone / WhatsApp ---- */
+.phone-zone{position:relative;justify-self:center}
+.phone{
+  width:min(375px,88vw);
+  border:3px solid var(--ink);border-radius:34px;
+  background:var(--ink);padding:10px;
+  box-shadow:12px 12px 0 var(--acid),12px 12px 0 3px var(--ink);
+  transform:rotate(1.4deg);
+}
+.phone-screen{border-radius:24px;overflow:hidden;background:var(--wa-bg);display:flex;flex-direction:column;height:560px}
+.wa-header{
+  background:var(--wa-dark);color:#fff;
+  display:flex;align-items:center;gap:11px;padding:14px 14px 12px;flex-shrink:0;
+}
+.wa-avatar{
+  width:38px;height:38px;border-radius:50%;background:var(--acid);color:var(--ink);
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.85rem;
+  flex-shrink:0;
+}
+.wa-name{font-weight:600;font-size:.92rem;line-height:1.2;font-family:var(--font-body)}
+.wa-status{font-size:.7rem;opacity:.85;display:flex;align-items:center;gap:5px}
+.wa-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--wa);flex-shrink:0}
+.wa-chat{
+  flex:1;padding:16px 12px;overflow:hidden;display:flex;flex-direction:column;gap:8px;
+  background-image:radial-gradient(rgba(20,21,16,.05) 1px,transparent 1px);
+  background-size:18px 18px;
+}
+.wa-input{
+  flex-shrink:0;display:flex;gap:8px;padding:10px 12px;background:#F0F0F0;align-items:center;
+}
+.wa-input .field{flex:1;background:#fff;border-radius:20px;padding:9px 16px;font-size:.8rem;color:#999}
+.wa-input .send{width:38px;height:38px;border-radius:50%;background:var(--wa-dark);display:grid;place-items:center;color:#fff;font-size:.9rem;flex-shrink:0}
+.msg{
+  max-width:82%;padding:8px 11px;border-radius:10px;font-size:.83rem;line-height:1.45;
+  position:relative;
+  animation:msgIn .38s cubic-bezier(.2,.9,.3,1.2) both;
+  font-family:var(--font-body);
+}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.out{background:var(--wa-out);align-self:flex-end;border-top-right-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg .time{display:block;font-size:.6rem;color:#8a8a8a;text-align:right;margin-top:3px}
+.msg.out .time::after{content:" ✓✓";color:#53BDEB}
+.msg.sys{
+  align-self:center;background:var(--acid);border:2px solid var(--ink);
+  font-family:var(--font-mono);font-size:.66rem;font-weight:600;letter-spacing:.04em;
+  text-transform:uppercase;padding:7px 12px;border-radius:0;
+  box-shadow:3px 3px 0 var(--ink);text-align:center;
+}
+.typing{
+  align-self:flex-end;background:var(--wa-out);border-radius:10px;border-top-right-radius:2px;
+  padding:12px 14px;display:flex;gap:4px;animation:msgIn .3s both;
+}
+.typing.lead{align-self:flex-start;background:#fff;border-top-right-radius:10px;border-top-left-radius:2px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9a9a9a;animation:tp 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+
+/* stickers flutuantes ao redor do telefone */
+.sticker{
+  position:absolute;background:var(--paper);border:var(--border);
+  font-family:var(--font-mono);font-size:.66rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;
+  padding:9px 13px;box-shadow:var(--shadow-sm);
+  animation:float 5s ease-in-out infinite;
+  white-space:nowrap;z-index:2;
+}
+.sticker b{color:var(--acid-deep)}
+.st-1{top:8%;left:-14%;transform:rotate(-5deg);animation-delay:.6s}
+.st-2{bottom:12%;right:-10%;transform:rotate(3deg);background:var(--ink);color:var(--paper)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .phone-zone{margin-top:10px}
+  .st-1{left:-4px}.st-2{right:-4px}
+}
+
+/* ============================ TICKER ============================ */
+.ticker{
+  background:var(--ink);color:var(--paper);
+  border-top:var(--border);border-bottom:var(--border);
+  overflow:hidden;padding:15px 0;
+}
+.ticker-track{
+  display:flex;gap:0;width:max-content;
+  animation:tick 26s linear infinite;
+  will-change:transform;
+}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker-set{display:flex;align-items:center;flex-shrink:0}
+.ticker-set span{
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
+  text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;
+  padding:0 20px;display:flex;align-items:center;gap:40px;
+}
+.ticker-set span::after{content:"✦";color:var(--acid);font-size:.9rem}
+
+/* ============================ PROVA SOCIAL ============================ */
+.social{padding:clamp(56px,9vh,100px) 0}
+.social-stat{text-align:center;margin-bottom:52px}
+.social-stat .big{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(2.6rem,7vw,5.4rem);line-height:1;letter-spacing:-.03em;
+}
+.social-stat .big .unit{color:var(--acid-deep)}
+.social-stat p{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;margin-top:12px;color:var(--ink-soft)}
+.logos{
+  display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;
+  border-top:var(--border);border-bottom:var(--border);padding:26px 8px;
+}
+.brand{
+  opacity:.85;transition:opacity .25s,transform .25s;
+  display:flex;align-items:center;gap:8px;
+}
+.brand:hover{opacity:1;transform:translateY(-3px)}
+.b-1{font-family:var(--font-mono);font-weight:600;letter-spacing:.3em;font-size:.85rem}
+.b-1::before{content:"✽";letter-spacing:0;color:var(--acid-deep)}
+.b-2{font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.b-2 i{font-style:normal;width:10px;height:10px;background:var(--acid);border:2px solid var(--ink);display:inline-block;border-radius:50%}
+.b-3{font-family:var(--font-display);font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.12em;border:2px solid var(--ink);padding:5px 12px}
+.b-4{font-family:var(--font-mono);font-size:1rem;font-weight:500}
+.b-4 b{background:var(--ink);color:var(--paper);padding:2px 7px;font-weight:600}
+.b-5{font-family:var(--font-display);font-weight:800;font-size:1.2rem;text-decoration:underline;text-decoration-color:var(--acid);text-decoration-thickness:6px;text-underline-offset:3px}
+@media (max-width:760px){ .logos{justify-content:center;gap:22px 34px} }
+
+/* ============================ PROBLEMA (dark) ============================ */
+.dark{background:var(--ink);color:var(--paper)}
+.problema{padding:clamp(64px,10vh,120px) 0;border-top:var(--border)}
+.problema .h2{color:var(--paper);margin-bottom:14px}
+.problema .lead-txt{color:#B9BCA8;max-width:46ch;font-size:1.05rem;margin-bottom:60px}
+.pain-list{border-top:2px solid var(--paper)}
+.pain{
+  display:grid;grid-template-columns:110px minmax(0,1.1fr) minmax(0,1fr);
+  gap:clamp(16px,3vw,48px);align-items:baseline;
+  padding:clamp(26px,4vh,42px) 6px;
+  border-bottom:2px solid var(--paper);
+  transition:background .25s,padding-left .25s;
+}
+.pain:hover{background:rgba(196,245,60,.06);padding-left:18px}
+.pain .num{
+  font-family:var(--font-mono);font-size:.8rem;font-weight:600;color:var(--acid);
+  letter-spacing:.1em;
+}
+.pain h3{
+  font-size:clamp(1.4rem,2.8vw,2.1rem);font-weight:800;line-height:1.05;
+  text-transform:uppercase;letter-spacing:-.01em;
+}
+.pain p{color:#B9BCA8;font-size:.98rem}
+.pain p b{color:var(--acid)}
+@media (max-width:760px){
+  .pain{grid-template-columns:1fr;gap:10px}
+}
+
+/* ============================ COMO FUNCIONA ============================ */
+.como{padding:clamp(64px,10vh,120px) 0}
+.como-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px;flex-wrap:wrap}
+.como-head p{max-width:38ch;color:var(--ink-soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);position:relative}
+.steps::before{
+  content:"";position:absolute;top:34px;left:8%;right:8%;height:3px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 22px);
+}
+.step{position:relative;padding-top:0}
+.step-num{
+  width:68px;height:68px;border:var(--border);background:var(--acid);
+  display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:800;font-size:1.6rem;
+  box-shadow:var(--shadow-sm);margin-bottom:26px;position:relative;z-index:1;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.step:hover .step-num{transform:rotate(-6deg) scale(1.06)}
+.step h3{font-size:1.45rem;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:10px}
+.step p{color:var(--ink-soft);font-size:.97rem}
+.step .tag{
+  display:inline-block;margin-top:14px;font-family:var(--font-mono);font-size:.66rem;
+  font-weight:600;text-transform:uppercase;letter-spacing:.1em;
+  border:2px solid var(--ink);padding:5px 10px;background:var(--paper);
+}
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr;gap:44px}
+  .steps::before{left:33px;right:auto;top:0;bottom:0;width:3px;height:auto;
+    background:repeating-linear-gradient(180deg,var(--ink) 0 12px,transparent 12px 22px)}
+}
+
+/* ============================ FEATURES ============================ */
+.features{padding:clamp(64px,10vh,120px) 0;background:var(--paper-2);border-top:var(--border);border-bottom:var(--border)}
+.feature{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);
+  align-items:center;padding:clamp(40px,7vh,80px) 0;
+}
+.feature + .feature{border-top:2px dashed rgba(20,21,16,.3)}
+.feature:nth-child(even) .f-copy{order:2}
+.f-copy .idx{font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;color:var(--acid-deep);display:block;margin-bottom:14px}
+.f-copy h3{font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:16px}
+.f-copy p{color:var(--ink-soft);max-width:44ch}
+.f-copy ul{list-style:none;margin-top:20px;display:grid;gap:9px}
+.f-copy li{display:flex;gap:10px;font-size:.94rem;font-weight:500}
+.f-copy li::before{content:"→";font-family:var(--font-mono);color:var(--acid-deep);font-weight:600;flex-shrink:0}
+
+.mock{
+  border:var(--border);background:var(--paper);box-shadow:var(--shadow);
+  padding:0;overflow:hidden;
+}
+.mock-bar{
+  display:flex;align-items:center;gap:6px;padding:10px 14px;
+  border-bottom:var(--border);background:var(--paper);
+}
+.mock-bar i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
+.mock-bar i:first-child{background:var(--acid)}
+.mock-bar .mt{margin-left:auto;font-family:var(--font-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+.mock-body{padding:20px;min-height:280px;position:relative;display:flex;flex-direction:column;gap:10px}
+
+/* mockup 1 — velocidade (chat em loop CSS) */
+.ms{max-width:78%;padding:9px 12px;font-size:.82rem;line-height:1.4;border:2px solid var(--ink);opacity:0}
+.ms.mi{align-self:flex-start;background:#fff;border-radius:0 12px 12px 12px}
+.ms.mo{align-self:flex-end;background:var(--wa-out);border-radius:12px 0 12px 12px}
+.ms-badge{
+  align-self:center;font-family:var(--font-mono);font-size:.64rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--acid);
+  padding:7px 13px;opacity:0;
+}
+.mock-speed .m1{animation:w1 9s infinite}
+.mock-speed .m2{animation:w2 9s infinite}
+.mock-speed .m3{animation:w3 9s infinite}
+.mock-speed .m4{animation:w4 9s infinite}
+.mock-speed .ms-badge{animation:w5 9s infinite}
+@keyframes w1{0%,4%{opacity:0;transform:translateY(12px)}9%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes w2{0%,14%{opacity:0;transform:translateY(12px)}19%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes w3{0%,36%{opacity:0;transform:translateY(12px)}41%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes w4{0%,48%{opacity:0;transform:translateY(12px)}53%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes w5{0%,62%{opacity:0;transform:scale(.85)}68%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+
+/* mockup 2 — qualificação (leads com score) */
+.lead-row{
+  display:grid;grid-template-columns:34px 1fr 74px;gap:12px;align-items:center;
+  border:2px solid var(--ink);padding:11px 13px;background:#fff;
+}
+.lead-row .av{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.78rem;background:var(--paper-2)}
+.lead-row .nm{font-weight:600;font-size:.86rem;line-height:1.25}
+.lead-row .nm small{display:block;font-weight:400;font-size:.7rem;color:var(--ink-soft)}
+.score{height:9px;border:2px solid var(--ink);margin-top:6px;overflow:hidden}
+.score i{display:block;height:100%;background:var(--acid);transform-origin:left;transform:scaleX(0)}
+.lead-tag{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.06em;text-align:center;padding:5px 4px;border:2px solid var(--ink);
+  opacity:0;
+}
+.lt-hot{background:var(--acid)}
+.lt-warm{background:#FFE28A}
+.lt-cold{background:#E3E0D5}
+.mock-qual .r1 .score i{animation:sc1 8s infinite}
+.mock-qual .r1 .lead-tag{animation:tg1 8s infinite}
+.mock-qual .r2 .score i{animation:sc2 8s infinite}
+.mock-qual .r2 .lead-tag{animation:tg2 8s infinite}
+.mock-qual .r3 .score i{animation:sc3 8s infinite}
+.mock-qual .r3 .lead-tag{animation:tg3 8s infinite}
+@keyframes sc1{0%,6%{transform:scaleX(0)}22%,94%{transform:scaleX(.95)}100%{transform:scaleX(0)}}
+@keyframes tg1{0%,20%{opacity:0}28%,94%{opacity:1}100%{opacity:0}}
+@keyframes sc2{0%,20%{transform:scaleX(0)}36%,94%{transform:scaleX(.62)}100%{transform:scaleX(0)}}
+@keyframes tg2{0%,34%{opacity:0}42%,94%{opacity:1}100%{opacity:0}}
+@keyframes sc3{0%,34%{transform:scaleX(0)}50%,94%{transform:scaleX(.28)}100%{transform:scaleX(0)}}
+@keyframes tg3{0%,48%{opacity:0}56%,94%{opacity:1}100%{opacity:0}}
+
+/* mockup 3 — painel (barras + toast) */
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;padding:8px 4px 0;border-bottom:var(--border)}
+.chart b{
+  flex:1;background:var(--ink);transform-origin:bottom;transform:scaleY(0);
+  animation:bar 7s infinite;
+}
+.chart b.hi{background:var(--acid);border:2px solid var(--ink)}
+.chart b:nth-child(1){height:34%;animation-delay:.05s}
+.chart b:nth-child(2){height:48%;animation-delay:.15s}
+.chart b:nth-child(3){height:41%;animation-delay:.25s}
+.chart b:nth-child(4){height:62%;animation-delay:.35s}
+.chart b:nth-child(5){height:74%;animation-delay:.45s}
+.chart b:nth-child(6){height:88%;animation-delay:.55s}
+.chart b:nth-child(7){height:100%;animation-delay:.65s}
+@keyframes bar{0%{transform:scaleY(0)}12%,90%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.chart-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;flex-wrap:wrap;gap:8px}
+.chart-foot .tot{font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+.chart-foot .lbl{font-family:var(--font-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+.toast{
+  position:absolute;right:14px;top:56px;
+  background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+  font-family:var(--font-mono);font-size:.64rem;font-weight:600;letter-spacing:.04em;
+  padding:9px 12px;box-shadow:4px 4px 0 var(--acid);
+  animation:toast 7s infinite;opacity:0;
+}
+.toast em{color:var(--acid);font-style:normal}
+@keyframes toast{0%,28%{opacity:0;transform:translateX(30px)}36%,80%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateX(30px)}}
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr}
+  .feature:nth-child(even) .f-copy{order:0}
+}
+
+/* ============================ DEPOIMENTOS (dark) ============================ */
+.depo{padding:clamp(64px,10vh,120px) 0}
+.depo .h2{color:var(--paper);margin-bottom:60px}
+.depo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,30px)}
+.depo-card{
+  background:var(--paper);color:var(--ink);border:var(--border);
+  box-shadow:6px 6px 0 var(--acid);padding:28px 26px;
+  display:flex;flex-direction:column;gap:18px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+}
+.depo-card:hover{transform:translate(-4px,-4px);box-shadow:10px 10px 0 var(--acid)}
+.depo-card .res{
+  font-family:var(--font-display);font-weight:800;font-size:2rem;line-height:1;
+  border-bottom:var(--border);padding-bottom:16px;
+}
+.depo-card .res small{display:block;font-family:var(--font-mono);font-weight:500;font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin-top:8px}
+.depo-card blockquote{font-size:.95rem;color:var(--ink-soft);flex:1}
+.depo-card blockquote::before{content:"“";font-family:var(--font-display);font-size:2rem;line-height:0;color:var(--acid-deep);display:block;margin-bottom:8px}
+.depo-who{display:flex;gap:12px;align-items:center}
+.depo-who .av{
+  width:44px;height:44px;border-radius:50%;border:var(--border);
+  background:var(--acid);display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:800;font-size:.85rem;flex-shrink:0;
+}
+.depo-who .nm{font-weight:700;font-size:.9rem;line-height:1.3}
+.depo-who .nm small{display:block;font-weight:400;font-size:.74rem;color:var(--ink-soft)}
+@media (max-width:860px){ .depo-grid{grid-template-columns:1fr} }
+
+/* ============================ PREÇOS ============================ */
+.precos{padding:clamp(64px,10vh,120px) 0}
+.precos-head{text-align:center;margin-bottom:44px;display:flex;flex-direction:column;align-items:center}
+.precos-head p{color:var(--ink-soft);margin-top:14px;max-width:44ch}
+.toggle{
+  display:inline-flex;border:var(--border);background:var(--paper);
+  box-shadow:var(--shadow-sm);margin:34px auto 0;position:relative;
+}
+.seg{
+  font-family:var(--font-display);font-weight:700;font-size:.92rem;text-transform:uppercase;
+  padding:13px 26px;background:transparent;border:none;color:var(--ink);
+  display:flex;align-items:center;gap:8px;position:relative;z-index:1;
+  transition:color .25s;
+}
+.seg .off{
+  font-family:var(--font-mono);font-size:.6rem;font-weight:600;letter-spacing:.05em;
+  background:var(--acid);color:var(--ink);padding:3px 6px;border:2px solid var(--ink);
+}
+.seg.on{background:var(--ink);color:var(--paper)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.5vw,28px);align-items:stretch;margin-top:24px}
+.plan{
+  border:var(--border);background:var(--paper);padding:32px 28px;
+  display:flex;flex-direction:column;gap:0;position:relative;
+  box-shadow:var(--shadow-sm);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+}
+.plan:hover{transform:translateY(-6px);box-shadow:8px 12px 0 var(--ink)}
+.plan .pname{font-family:var(--font-mono);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;margin-bottom:20px}
+.plan .pline{display:flex;align-items:baseline;gap:4px}
+.plan .cur{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.plan .val{
+  font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,4vw,3.6rem);
+  line-height:1;letter-spacing:-.03em;
+  transition:opacity .18s,transform .18s;
+}
+.plan .val.flip{opacity:0;transform:translateY(8px)}
+.plan .per{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-soft)}
+.plan .bill-note{font-family:var(--font-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-top:10px;min-height:2.4em}
+.plan ul{list-style:none;margin:24px 0 30px;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:10px;font-size:.9rem}
+.plan li::before{content:"✓";font-family:var(--font-mono);font-weight:600;color:var(--acid-deep);flex-shrink:0}
+.plan .btn{justify-content:center}
+.plan.hot{
+  background:var(--ink);color:var(--paper);
+  box-shadow:8px 8px 0 var(--acid);
+  transform:translateY(-14px);
+}
+.plan.hot:hover{transform:translateY(-20px);box-shadow:10px 14px 0 var(--acid)}
+.plan.hot .per,.plan.hot .bill-note{color:#B9BCA8}
+.plan.hot li::before{color:var(--acid)}
+.plan .flag{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  background:var(--acid);color:var(--ink);border:var(--border);
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;padding:6px 14px;white-space:nowrap;
+  box-shadow:3px 3px 0 var(--ink);
+}
+@media (max-width:860px){
+  .plans{grid-template-columns:1fr}
+  .plan.hot{transform:none}
+  .plan.hot:hover{transform:translateY(-6px)}
+}
+
+/* ============================ FAQ ============================ */
+.faq{padding:clamp(64px,10vh,110px) 0;background:var(--paper-2);border-top:var(--border)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.faq-list{border-top:var(--border)}
+.faq-item{border-bottom:var(--border)}
+.faq-q{
+  width:100%;background:none;border:none;text-align:left;
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding:22px 6px;
+  font-family:var(--font-display);font-weight:700;font-size:1.12rem;color:var(--ink);
+  transition:padding-left .25s;
+}
+.faq-q:hover{padding-left:14px}
+.faq-q .ic{
+  width:34px;height:34px;border:var(--border);background:var(--paper);
+  display:grid;place-items:center;flex-shrink:0;
+  font-family:var(--font-mono);font-weight:600;font-size:1.1rem;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s;
+}
+.faq-item.open .faq-q .ic{transform:rotate(45deg);background:var(--acid)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a > div{overflow:hidden}
+.faq-a p{padding:0 6px 24px;color:var(--ink-soft);max-width:60ch;font-size:.96rem}
+@media (max-width:860px){ .faq-grid{grid-template-columns:1fr} }
+
+/* ============================ CTA FINAL ============================ */
+.final{
+  background:var(--acid);color:var(--ink);
+  border-top:var(--border);
+  padding:clamp(72px,12vh,140px) 0;
+  text-align:center;overflow:hidden;position:relative;
+}
+.final h2{
+  font-size:clamp(2.4rem,6vw,5rem);font-weight:800;line-height:.98;
+  letter-spacing:-.025em;text-transform:uppercase;
+  max-width:18ch;margin:0 auto 26px;
+}
+.final .sub{max-width:52ch;margin:0 auto 40px;font-size:1.08rem;font-weight:500}
+.final .urg{
+  display:inline-block;background:var(--ink);color:var(--acid);
+  font-family:var(--font-mono);font-size:.72rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.12em;padding:10px 18px;
+  margin-bottom:30px;transform:rotate(-1deg);box-shadow:4px 4px 0 rgba(20,21,16,.25);
+}
+.final .guarantee{
+  margin-top:34px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
+}
+.final .g-item{
+  font-family:var(--font-mono);font-size:.68rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.08em;border:2px solid var(--ink);padding:8px 14px;background:rgba(243,239,230,.55);
+}
+
+/* ============================ FOOTER ============================ */
+footer{background:var(--ink);color:var(--paper);padding:64px 0 32px;border-top:var(--border)}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:52px}
+.foot-grid .logo{color:var(--paper)}
+.foot-tag{color:#B9BCA8;font-size:.9rem;max-width:30ch;margin-top:16px}
+.foot-col h4{font-family:var(--font-mono);font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--acid);margin-bottom:18px}
+.foot-col ul{list-style:none;display:grid;gap:10px}
+.foot-col a{color:#D8DACB;text-decoration:none;font-size:.9rem;transition:color .2s}
+.foot-col a:hover{color:var(--acid)}
+.foot-bottom{
+  border-top:1px solid rgba(243,239,230,.2);padding-top:26px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;color:#8b8d7e;
+  text-transform:uppercase;
+}
+@media (max-width:860px){ .foot-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .foot-grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<div id="cursor" aria-hidden="true"></div>
+
+<!-- ============================ NAV ============================ -->
+<nav id="nav" aria-label="Navegação principal">
+  <div class="nav-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark">A</span>
+      Agente<em>PraVocê</em>
+    </a>
+    <div class="nav-links">
+      <a class="navlink" href="#como-funciona">Como funciona</a>
+      <a class="navlink" href="#recursos">Recursos</a>
+      <a class="navlink" href="#precos">Preços</a>
+    </div>
+    <a class="btn nav-cta magnetic" href="#cta-final">Testar grátis</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ============================ HERO ============================ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker reveal">Agente de vendas com IA para e-commerce</span>
+      <h1 class="reveal" style="--d:.08s">Demorou pra responder, <span class="hl">perdeu a&nbsp;venda.</span></h1>
+      <p class="sub reveal" style="--d:.16s">
+        <b>78% dos consumidores compram de quem responde primeiro.</b> O AgentePraVocê
+        atende cada lead do seu WhatsApp em menos de 5 segundos, qualifica, contorna
+        objeções e fecha a venda — 24 horas por dia, sem você encostar no celular.
+      </p>
+      <div class="cta-row reveal" style="--d:.24s">
+        <a class="btn magnetic" href="#cta-final">Testar grátis por 7 dias <span class="arr">→</span></a>
+        <span class="microcopy">Sem cartão de crédito.<br>No ar em 15 minutos.</span>
+      </div>
+      <div class="hero-stats reveal" style="--d:.32s">
+        <div class="hero-stat"><div class="n">5s</div><div class="l">tempo de resposta</div></div>
+        <div class="hero-stat"><div class="n">+37%</div><div class="l">conversão média</div></div>
+        <div class="hero-stat"><div class="n">24/7</div><div class="l">sem folga, sem férias</div></div>
+      </div>
+    </div>
+
+    <div class="phone-zone reveal" style="--d:.2s">
+      <div class="sticker st-1">⚡ respondido em <b>4s</b></div>
+      <div class="sticker st-2">✓ venda fechada às 22h51</div>
+      <div class="phone" id="phone">
+        <div class="phone-screen">
+          <div class="wa-header">
+            <div class="wa-avatar">LA</div>
+            <div>
+              <div class="wa-name">Loja Aurora · Agente IA</div>
+              <div class="wa-status">online agora</div>
+            </div>
+          </div>
+          <div class="wa-chat" id="waChat" aria-label="Simulação de conversa no WhatsApp em que a IA fecha uma venda"></div>
+          <div class="wa-input">
+            <div class="field">Mensagem</div>
+            <div class="send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ TICKER ============================ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-set">
+      <span>Resposta em 5 segundos</span><span>Vende 24/7</span><span>R$ 4,2 mi recuperados</span><span>API oficial do WhatsApp</span><span>No ar em 15 minutos</span><span>Teste sem cartão</span>
+    </div>
+    <div class="ticker-set">
+      <span>Resposta em 5 segundos</span><span>Vende 24/7</span><span>R$ 4,2 mi recuperados</span><span>API oficial do WhatsApp</span><span>No ar em 15 minutos</span><span>Teste sem cartão</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ PROVA SOCIAL ============================ -->
+<section class="social" aria-label="Prova social">
+  <div class="wrap">
+    <div class="social-stat reveal">
+      <div class="big">R$ <span data-counter data-target="4.2" data-decimals="1">0</span> <span class="unit">milhões</span></div>
+      <p>em vendas recuperadas para +814 lojas brasileiras</p>
+    </div>
+    <div class="logos reveal" style="--d:.1s">
+      <div class="brand b-1">CASA JANDAIA</div>
+      <div class="brand b-2"><i></i> boutique da lú</div>
+      <div class="brand b-3">Pata &amp; Prosa</div>
+      <div class="brand b-4"><b>café</b> mirante</div>
+      <div class="brand b-5">NORDESTINA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROBLEMA ============================ -->
+<section class="problema dark" aria-label="O problema">
+  <div class="wrap">
+    <span class="kicker reveal">(01) — O problema</span>
+    <h2 class="h2 reveal" style="--d:.08s">Seu WhatsApp está <span class="hl">vazando dinheiro.</span></h2>
+    <p class="lead-txt reveal" style="--d:.16s">Todo dia, leads quentes chegam na sua caixa de entrada. E todo dia, boa parte deles morre esperando resposta.</p>
+
+    <div class="pain-list">
+      <div class="pain reveal">
+        <span class="num">DOR / 01</span>
+        <h3>O lead esfria em minutos.</h3>
+        <p>Depois de <b>5 minutos</b> sem resposta, a chance de fechar cai até <b>10 vezes</b>. Seu "já respondo" custa caro.</p>
+      </div>
+      <div class="pain reveal" style="--d:.08s">
+        <span class="num">DOR / 02</span>
+        <h3>Cliente compra às 23h. Você responde às 9h.</h3>
+        <p><b>6 em cada 10 mensagens</b> chegam fora do horário comercial. O carrinho não espera o seu expediente.</p>
+      </div>
+      <div class="pain reveal" style="--d:.16s">
+        <span class="num">DOR / 03</span>
+        <h3>Atendente humano não escala.</h3>
+        <p>Salário, férias, treinamento, rotatividade — e ainda atende <b>um cliente por vez</b>. Sua operação inteira trava no WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COMO FUNCIONA ============================ -->
+<section class="como" id="como-funciona" aria-label="Como funciona">
+  <div class="wrap">
+    <div class="como-head">
+      <div>
+        <span class="kicker reveal">(02) — Como funciona</span>
+        <h2 class="h2 reveal" style="--d:.08s">No ar em <span class="hl">3 passos.</span></h2>
+      </div>
+      <p class="reveal" style="--d:.16s">Sem programador, sem consultoria de R$ 5 mil, sem trocar de número. Você configura sozinho, hoje.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Conecte seu WhatsApp</h3>
+        <p>Escaneie um QR code e pronto: seu número atual, conectado pela API oficial do WhatsApp Business. Zero risco de bloqueio.</p>
+        <span class="tag">⏱ leva 2 minutos</span>
+      </div>
+      <div class="step reveal" style="--d:.12s">
+        <div class="step-num">2</div>
+        <h3>Treine com a sua loja</h3>
+        <p>Importe catálogo, preços, prazos de entrega e política de troca. Escolha o tom de voz — do formal ao descontraído com emoji.</p>
+        <span class="tag">📦 importa da Nuvemshop, Shopify e Tray</span>
+      </div>
+      <div class="step reveal" style="--d:.24s">
+        <div class="step-num">3</div>
+        <h3>Deixe a IA vender</h3>
+        <p>O agente responde, qualifica, contorna objeções e envia o link de pagamento. Você acompanha cada conversa e cada venda no painel.</p>
+        <span class="tag">💰 vendendo no mesmo dia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FEATURES ============================ -->
+<section class="features" id="recursos" aria-label="Recursos">
+  <div class="wrap">
+    <span class="kicker reveal">(03) — Recursos</span>
+    <h2 class="h2 reveal" style="--d:.08s">Um vendedor que <span class="hl">nunca dorme.</span></h2>
+
+    <div class="feature">
+      <div class="f-copy reveal">
+        <span class="idx">RECURSO / 01</span>
+        <h3>Resposta em 5 segundos, com contexto.</h3>
+        <p>Não é chatbot de menuzinho. A IA entende gíria, áudio transcrito e pergunta mal escrita — e responde como o seu melhor vendedor responderia, com preço, estoque e prazo reais do seu catálogo.</p>
+        <ul>
+          <li>Entende linguagem natural, não só palavra-chave</li>
+          <li>Nunca inventa preço ou prazo: usa só os seus dados</li>
+          <li>Transfere pra você quando o assunto é sensível</li>
+        </ul>
+      </div>
+      <div class="mock mock-speed reveal" style="--d:.12s" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mt">conversa ao vivo</span></div>
+        <div class="mock-body">
+          <div class="ms mi m1">tem no tamanho M? é pra presente 🎁</div>
+          <div class="ms mo m2">Tem sim! Última unidade em M do vestido Ipanema. Faço embalagem de presente sem custo — quer que eu separe?</div>
+          <div class="ms mi m3">quero!! chega antes de sexta?</div>
+          <div class="ms mo m4">Chega quinta via expressa (R$ 12) ou grátis até segunda. Te mando o link com a expressa?</div>
+          <div class="ms-badge">⚡ tempo de resposta: 4 segundos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-copy reveal">
+        <span class="idx">RECURSO / 02</span>
+        <h3>Qualificação automática de cada lead.</h3>
+        <p>A IA classifica cada conversa por intenção de compra em tempo real. Você abre o painel e sabe exatamente quem está pronto pra fechar — e quem só está pesquisando preço.</p>
+        <ul>
+          <li>Score de intenção atualizado a cada mensagem</li>
+          <li>Etiquetas automáticas: quente, morno, frio</li>
+          <li>Follow-up automático em carrinho abandonado</li>
+        </ul>
+      </div>
+      <div class="mock mock-qual reveal" style="--d:.12s" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mt">leads de hoje</span></div>
+        <div class="mock-body">
+          <div class="lead-row r1">
+            <div class="av">JU</div>
+            <div class="nm">Juliana M. <small>perguntou preço + prazo + pagamento</small>
+              <div class="score"><i></i></div>
+            </div>
+            <span class="lead-tag lt-hot">Quente</span>
+          </div>
+          <div class="lead-row r2">
+            <div class="av">CA</div>
+            <div class="nm">Carlos T. <small>pediu foto e tabela de medidas</small>
+              <div class="score"><i></i></div>
+            </div>
+            <span class="lead-tag lt-warm">Morno</span>
+          </div>
+          <div class="lead-row r3">
+            <div class="av">RE</div>
+            <div class="nm">Renata S. <small>perguntou se tem cupom</small>
+              <div class="score"><i></i></div>
+            </div>
+            <span class="lead-tag lt-cold">Frio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="f-copy reveal">
+        <span class="idx">RECURSO / 03</span>
+        <h3>Fechamento com link de pagamento na conversa.</h3>
+        <p>Do "quanto custa?" ao Pix aprovado sem sair do WhatsApp. A IA envia o link de pagamento no momento certo, confirma o pedido e registra tudo no seu painel de vendas.</p>
+        <ul>
+          <li>Pix, cartão e boleto direto na conversa</li>
+          <li>Painel com faturamento em tempo real</li>
+          <li>Relatório diário no seu próprio WhatsApp</li>
+        </ul>
+      </div>
+      <div class="mock reveal" style="--d:.12s" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span class="mt">painel · últimos 7 dias</span></div>
+        <div class="mock-body">
+          <div class="chart">
+            <b></b><b></b><b></b><b></b><b></b><b></b><b class="hi"></b>
+          </div>
+          <div class="chart-foot">
+            <div>
+              <div class="tot">R$ 12.480</div>
+              <div class="lbl">vendido pela IA esta semana</div>
+            </div>
+            <div class="lbl">↑ 41% vs. semana anterior</div>
+          </div>
+          <div class="toast">✓ Pix aprovado — <em>R$ 189,00</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DEPOIMENTOS ============================ -->
+<section class="depo dark" aria-label="Depoimentos">
+  <div class="wrap">
+    <span class="kicker reveal">(04) — Quem já usa</span>
+    <h2 class="h2 reveal" style="--d:.08s">Resultado em <span class="hl">reais,</span> não em promessa.</h2>
+
+    <div class="depo-grid">
+      <article class="depo-card reveal">
+        <div class="res">R$ <span data-counter data-target="38">0</span> mil<small>vendidos fora do expediente · 1º mês</small></div>
+        <blockquote>Eu perdia toda venda que chegava depois das 20h. No primeiro mês com o Agente, foram R$ 38 mil vendidos fora do horário comercial. Ele fecha pedido enquanto eu janto com meus filhos.</blockquote>
+        <div class="depo-who">
+          <div class="av">MD</div>
+          <div class="nm">Marina Duarte<small>Mar &amp; Sol Semijoias — Belo Horizonte, MG</small></div>
+        </div>
+      </article>
+
+      <article class="depo-card reveal" style="--d:.1s">
+        <div class="res">+<span data-counter data-target="62">0</span>%<small>de conversão em 60 dias</small></div>
+        <blockquote>Meu tempo médio de resposta caiu de 3 horas pra 5 segundos. A conversão subiu 62% em dois meses. Minha equipe parou de apagar incêndio e agora só cuida dos clientes VIP.</blockquote>
+        <div class="depo-who">
+          <div class="av">RN</div>
+          <div class="nm">Rafael Nogueira<small>NutriForte Suplementos — Curitiba, PR</small></div>
+        </div>
+      </article>
+
+      <article class="depo-card reveal" style="--d:.2s">
+        <div class="res">R$ <span data-counter data-target="214">0</span> mil<small>recuperados de carrinho abandonado · 6 meses</small></div>
+        <blockquote>Carrinho abandonado era meu pesadelo. O follow-up automático recuperou R$ 214 mil em seis meses. É o melhor vendedor que já tive — e não pede comissão nem folga no Carnaval.</blockquote>
+        <div class="depo-who">
+          <div class="av">CF</div>
+          <div class="nm">Camila Ferraz<small>Maré Alta Moda Praia — Recife, PE</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PREÇOS ============================ -->
+<section class="precos" id="precos" aria-label="Planos e preços">
+  <div class="wrap">
+    <div class="precos-head">
+      <span class="kicker reveal">(05) — Planos</span>
+      <h2 class="h2 reveal" style="--d:.08s;margin:0 auto">Custa menos que <span class="hl">meio salário</span> de atendente.</h2>
+      <p class="reveal" style="--d:.16s">Todos os planos incluem 7 dias grátis, sem cartão. Cancele quando quiser, sem multa e sem drama.</p>
+      <div class="toggle reveal" style="--d:.2s" role="group" aria-label="Alternar cobrança mensal ou anual">
+        <button class="seg on" data-bill="m" aria-pressed="true">Mensal</button>
+        <button class="seg" data-bill="a" aria-pressed="false">Anual <span class="off">-20%</span></button>
+      </div>
+    </div>
+
+    <div class="plans">
+      <article class="plan reveal">
+        <div class="pname">Base</div>
+        <div class="pline"><span class="cur">R$</span><span class="val" data-m="97" data-a="77">97</span><span class="per">/mês</span></div>
+        <div class="bill-note" data-m="cobrado mensalmente" data-a="R$ 924 cobrados por ano">cobrado mensalmente</div>
+        <ul>
+          <li>1 número de WhatsApp</li>
+          <li>Até 500 conversas/mês</li>
+          <li>Resposta em até 5 segundos</li>
+          <li>Catálogo com até 100 produtos</li>
+          <li>Painel de vendas em tempo real</li>
+          <li>Suporte por e-mail</li>
+        </ul>
+        <a class="btn btn-paper magnetic" href="#cta-final">Começar grátis</a>
+      </article>
+
+      <article class="plan hot reveal" style="--d:.1s">
+        <span class="flag">★ Mais escolhido</span>
+        <div class="pname">Crescimento</div>
+        <div class="pline"><span class="cur">R$</span><span class="val" data-m="197" data-a="157">197</span><span class="per">/mês</span></div>
+        <div class="bill-note" data-m="cobrado mensalmente" data-a="R$ 1.884 cobrados por ano">cobrado mensalmente</div>
+        <ul>
+          <li>Tudo do Base, mais:</li>
+          <li>3 números de WhatsApp</li>
+          <li>Até 2.000 conversas/mês</li>
+          <li>Follow-up de carrinho abandonado</li>
+          <li>Qualificação e etiquetas de leads</li>
+          <li>Integração Nuvemshop, Shopify e Tray</li>
+          <li>Suporte prioritário no WhatsApp</li>
+        </ul>
+        <a class="btn magnetic" href="#cta-final">Começar grátis <span class="arr">→</span></a>
+      </article>
+
+      <article class="plan reveal" style="--d:.2s">
+        <div class="pname">Escala</div>
+        <div class="pline"><span class="cur">R$</span><span class="val" data-m="497" data-a="397">497</span><span class="per">/mês</span></div>
+        <div class="bill-note" data-m="cobrado mensalmente" data-a="R$ 4.764 cobrados por ano">cobrado mensalmente</div>
+        <ul>
+          <li>Tudo do Crescimento, mais:</li>
+          <li>Números e conversas ilimitados</li>
+          <li>Múltiplos agentes com tons diferentes</li>
+          <li>API e webhooks para seu sistema</li>
+          <li>Relatórios avançados de funil</li>
+          <li>Gerente de conta dedicado</li>
+        </ul>
+        <a class="btn btn-paper magnetic" href="#cta-final">Falar com especialista</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FAQ ============================ -->
+<section class="faq" id="faq" aria-label="Perguntas frequentes">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="kicker reveal">(06) — FAQ</span>
+      <h2 class="h2 reveal" style="--d:.08s">O que todo lojista pergunta <span class="hl">antes de assinar.</span></h2>
+    </div>
+    <div class="faq-list reveal" style="--d:.12s">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Meus clientes vão perceber que é uma IA?<span class="ic">+</span></button>
+        <div class="faq-a"><div><p>O agente aprende o tom de voz da sua loja e se apresenta como assistente virtual — transparência que, na prática, aumenta a confiança. Nos nossos testes, 9 em cada 10 clientes avaliam o atendimento como "rápido e resolutivo". E quando o assunto exige um humano, ele transfere na hora, com todo o contexto da conversa.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Funciona com meu número atual do WhatsApp?<span class="ic">+</span></button>
+        <div class="faq-a"><div><p>Sim. Usamos a API oficial do WhatsApp Business (Meta), então você mantém seu número, seu histórico e sua verificação — sem gambiarras de emulador e sem risco de banimento. A conexão leva cerca de 2 minutos.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Quanto tempo leva pra colocar no ar?<span class="ic">+</span></button>
+        <div class="faq-a"><div><p>Em média, 15 minutos: você conecta o número, importa o catálogo (integração direta com Nuvemshop, Shopify e Tray, ou planilha) e ajusta o tom de voz. Se preferir, nossa equipe faz a implantação assistida com você em uma chamada.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">E se a IA responder algo errado?<span class="ic">+</span></button>
+        <div class="faq-a"><div><p>O agente nunca inventa preço, estoque ou prazo: ele só usa os dados do seu catálogo. Assuntos sensíveis (trocas complexas, reclamações, negociações fora da regra) são transferidos automaticamente pra você, com alerta em tempo real. Você também pode revisar qualquer conversa no painel e ajustar as respostas.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Tem fidelidade? Posso cancelar quando quiser?<span class="ic">+</span></button>
+        <div class="faq-a"><div><p>Zero fidelidade. O teste de 7 dias não pede cartão, e depois você cancela em 1 clique dentro do painel, sem multa. No plano anual, oferecemos ainda 30 dias de garantia: não gostou, devolvemos 100% do valor.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA FINAL ============================ -->
+<section class="final" id="cta-final" aria-label="Comece agora">
+  <div class="wrap">
+    <span class="urg reveal">⏳ Condição de julho: implantação assistida gratuita (R$ 497) para os primeiros 40 cadastros</span>
+    <h2 class="reveal" style="--d:.08s">Quantas vendas você perdeu enquanto lia esta página?</h2>
+    <p class="sub reveal" style="--d:.16s">Em 15 minutos, seu WhatsApp responde, qualifica e fecha sozinho. Teste grátis por 7 dias — se não vender mais, você não paga nada.</p>
+    <div class="reveal" style="--d:.24s">
+      <a class="btn btn-ink magnetic" href="#top" style="font-size:1.15rem;padding:20px 36px">Testar grátis por 7 dias <span class="arr">→</span></a>
+    </div>
+    <div class="guarantee reveal" style="--d:.32s">
+      <span class="g-item">✓ 7 dias grátis, sem cartão</span>
+      <span class="g-item">✓ 30 dias de reembolso total</span>
+      <span class="g-item">✓ Cancele em 1 clique</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top">
+          <span class="logo-mark">A</span>
+          Agente<em>PraVocê</em>
+        </a>
+        <p class="foot-tag">O agente de vendas com IA que responde, qualifica e fecha no WhatsApp — enquanto você cuida do resto.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Produto</h4>
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#precos">Preços</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Suporte</h4>
+        <ul>
+          <li><a href="#">Central de ajuda</a></li>
+          <li><a href="#">Fale conosco</a></li>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Privacidade &amp; LGPD</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AgentePraVocê Tecnologia LTDA · CNPJ 12.345.678/0001-90</span>
+      <span>Feito em Florianópolis, SC 🇧🇷</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- nav: sombra ao rolar ---------- */
+var nav = document.getElementById("nav");
+window.addEventListener("scroll", function(){
+  nav.classList.toggle("scrolled", window.scrollY > 8);
+}, {passive:true});
+
+/* ---------- reveal on scroll ---------- */
+var revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !reduceMotion){
+  var ro = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); ro.unobserve(e.target); }
+    });
+  }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+  revealEls.forEach(function(el){ ro.observe(el); });
+} else {
+  revealEls.forEach(function(el){ el.classList.add("in"); });
+}
+
+/* ---------- números animados ---------- */
+function animateCounter(el){
+  var target = parseFloat(el.dataset.target);
+  var decimals = parseInt(el.dataset.decimals || "0", 10);
+  var dur = 1700, start = null;
+  function fmt(v){
+    return v.toLocaleString("pt-BR", {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+  }
+  if (reduceMotion){ el.textContent = fmt(target); return; }
+  function tick(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(target * eased);
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+var counters = document.querySelectorAll("[data-counter]");
+if ("IntersectionObserver" in window){
+  var co = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ animateCounter(e.target); co.unobserve(e.target); }
+    });
+  }, {threshold:.4});
+  counters.forEach(function(el){ co.observe(el); });
+} else {
+  counters.forEach(animateCounter);
+}
+
+/* ---------- conversa do WhatsApp, mensagem por mensagem ---------- */
+var CHAT = [
+  {t:"in",  txt:"oii! ainda tem o kit hidratação vegana? qual o valor? 🙏", time:"22:47"},
+  {t:"out", txt:"Oi, Juliana! 💚 Tem sim — e tá em promoção: de R$ 189 por R$ 149, com frete grátis pra Recife. Quer que eu separe o seu?", time:"22:47"},
+  {t:"in",  txt:"serve pra cabelo cacheado?", time:"22:48"},
+  {t:"out", txt:"Perfeito pro seu caso: liberado pra low poo e aprovado pra cachos 3A a 4C. Posso incluir a máscara de nutrição por +R$ 29? Sai tudo por R$ 178 😉", time:"22:48"},
+  {t:"in",  txt:"pode ser!! como pago?", time:"22:50"},
+  {t:"out", txt:"Fechado! 🎉 Seu link de pagamento seguro: pay.agentepravoce.com.br/ju8412 — Pix com 5% off ou cartão em até 3x.", time:"22:50"},
+  {t:"sys", txt:"✓ Venda fechada em 4 minutos — R$ 178,00"}
+];
+var chatBox = document.getElementById("waChat");
+var chatStarted = false;
+
+function buildMsg(m){
+  var div = document.createElement("div");
+  div.className = "msg " + m.t;
+  div.textContent = m.txt;
+  if (m.time){
+    var t = document.createElement("span");
+    t.className = "time";
+    t.textContent = m.time;
+    div.appendChild(t);
+  }
+  return div;
+}
+function buildTyping(isLead){
+  var d = document.createElement("div");
+  d.className = "typing" + (isLead ? " lead" : "");
+  d.innerHTML = "<i></i><i></i><i></i>";
+  return d;
+}
+function scrollChat(){ chatBox.scrollTop = chatBox.scrollHeight; }
+
+function playChat(i){
+  if (i >= CHAT.length){
+    setTimeout(function(){
+      chatBox.innerHTML = "";
+      setTimeout(function(){ playChat(0); }, 600);
+    }, 4200);
+    return;
+  }
+  var m = CHAT[i];
+  if (m.t === "sys"){
+    setTimeout(function(){
+      chatBox.appendChild(buildMsg(m)); scrollChat(); playChat(i + 1);
+    }, 700);
+    return;
+  }
+  var typing = buildTyping(m.t === "in");
+  var typeMs = m.t === "out" ? 950 : 1250;
+  setTimeout(function(){
+    chatBox.appendChild(typing); scrollChat();
+    setTimeout(function(){
+      typing.remove();
+      chatBox.appendChild(buildMsg(m)); scrollChat();
+      playChat(i + 1);
+    }, typeMs);
+  }, m.t === "out" ? 350 : 800); /* a IA responde quase instantâneo */
+}
+
+if (reduceMotion){
+  CHAT.forEach(function(m){ chatBox.appendChild(buildMsg(m)); });
+} else if ("IntersectionObserver" in window){
+  var po = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && !chatStarted){
+        chatStarted = true;
+        setTimeout(function(){ playChat(0); }, 700);
+        po.unobserve(e.target);
+      }
+    });
+  }, {threshold:.35});
+  po.observe(document.getElementById("phone"));
+} else {
+  playChat(0);
+}
+
+/* ---------- toggle mensal / anual ---------- */
+var segs = document.querySelectorAll(".seg");
+segs.forEach(function(seg){
+  seg.addEventListener("click", function(){
+    if (seg.classList.contains("on")) return;
+    segs.forEach(function(s){
+      var on = s === seg;
+      s.classList.toggle("on", on);
+      s.setAttribute("aria-pressed", String(on));
+    });
+    var mode = seg.dataset.bill; /* "m" | "a" */
+    document.querySelectorAll(".plan .val").forEach(function(v){
+      v.classList.add("flip");
+      setTimeout(function(){
+        v.textContent = mode === "a" ? v.dataset.a : v.dataset.m;
+        v.classList.remove("flip");
+      }, 180);
+    });
+    document.querySelectorAll(".plan .bill-note").forEach(function(n){
+      n.textContent = mode === "a" ? n.dataset.a : n.dataset.m;
+    });
+  });
+});
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll(".faq-item").forEach(function(item){
+  var q = item.querySelector(".faq-q");
+  q.addEventListener("click", function(){
+    var isOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach(function(o){
+      o.classList.remove("open");
+      o.querySelector(".faq-q").setAttribute("aria-expanded","false");
+    });
+    if (!isOpen){
+      item.classList.add("open");
+      q.setAttribute("aria-expanded","true");
+    }
+  });
+});
+
+/* ---------- cursor customizado ---------- */
+var cursor = document.getElementById("cursor");
+if (window.matchMedia("(pointer:fine)").matches && !reduceMotion){
+  var cx = -100, cy = -100, tx = -100, ty = -100;
+  document.addEventListener("mousemove", function(e){ tx = e.clientX; ty = e.clientY; }, {passive:true});
+  (function loop(){
+    cx += (tx - cx) * .18;
+    cy += (ty - cy) * .18;
+    cursor.style.transform = "translate(" + (cx - 17) + "px," + (cy - 17) + "px)";
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll("a, button").forEach(function(el){
+    el.addEventListener("mouseenter", function(){ cursor.classList.add("hot"); });
+    el.addEventListener("mouseleave", function(){ cursor.classList.remove("hot"); });
+  });
+}
+
+/* ---------- botões magnéticos ---------- */
+if (window.matchMedia("(pointer:fine)").matches && !reduceMotion){
+  document.querySelectorAll(".magnetic").forEach(function(btn){
+    var strength = 10;
+    btn.addEventListener("mousemove", function(e){
+      var r = btn.getBoundingClientRect();
+      var x = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+      var y = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+      btn.style.transform = "translate(" + (x * strength) + "px," + (y * strength) + "px)";
+    });
+    btn.addEventListener("mouseleave", function(){
+      btn.style.transform = "";
+    });
+  });
+}
+})();
+</script>
+</body>
+</html>
